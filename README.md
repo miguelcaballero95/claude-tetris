@@ -98,6 +98,7 @@ Defines the visual structure:
 
 - A `<canvas id="board">` of **300 × 600** pixels where the board is rendered.
 - A side panel with `SCORE`, `LINES`, `LEVEL`, the next-piece preview and the list of controls.
+- A light/dark theme toggle button in the side panel (dark by default). The choice is saved in `localStorage` and persists across sessions.
 - An overlay for the **PAUSA** (pause) and **GAME OVER** states.
 
 ### 2. `style.css`
@@ -157,7 +158,7 @@ When a newly spawned piece already collides on appearing (`spawn`), `endGame()` 
 ```
 03-tetris/
 ├── index.html      # DOM structure and canvas
-├── style.css       # Game styles (dark theme)
+├── style.css       # Game styles (dark and light themes via CSS variables)
 ├── game.js         # All the Tetris logic (~300 lines)
 └── README.md
 ```
