@@ -44,15 +44,19 @@ jobs:
                If the issue was edited, remove labels that no longer fit with `--remove-label`.
             3. Look for duplicates with `gh search issues`. If it clearly duplicates another issue, add the `duplicate` label and mention it.
             4. Investigate the code with Read/Grep and write a diagnostic comment with these sections:
-               - **Resumen**: one or two sentences.
-               - **Clasificación**: labels applied and why.
-               - **Diagnóstico**: likely root cause or affected area, with `file:line` references.
-               - **Propuesta**: concrete steps to fix or implement.
-               - **Información faltante**: questions for the reporter if the issue is vague (then also add the `question` label). Omit if not needed.
+               - **Summary**: one or two sentences.
+               - **Classification**: labels applied and why.
+               - **Diagnosis**: likely root cause or affected area, with `file:line` references.
+               - **Proposal**: concrete steps to fix or implement.
+               - **Missing information**: questions for the reporter if the issue is vague (then also add the `question` label). Omit if not needed.
             5. Post it with `gh issue comment ${{ github.event.issue.number }} --edit-last --create-if-none --body "..."`
                so an edited issue updates the previous diagnostic instead of adding a new comment.
 
-            Write the comment in the same language as the issue.
+            Formatting: write the comment body as GitHub-flavored Markdown so GitHub renders it
+            correctly (headings or bold section titles, bullet lists, fenced code blocks, inline code).
+
+            Language: write everything in English (comments, responses, and any other output),
+            regardless of the language the issue is written in.
             Do not modify code, open pull requests, or close the issue.
           claude_args: |
             --allowedTools "Read,Glob,Grep,Bash(gh label list:*),Bash(gh issue view:*),Bash(gh issue edit:*),Bash(gh issue comment:*),Bash(gh search issues:*)"
